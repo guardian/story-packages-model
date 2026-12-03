@@ -1,7 +1,7 @@
 import sbtrelease.ReleaseStateTransformations._
 import sbtversionpolicy.withsbtrelease.ReleaseVersion
 
-val thriftVersion = "0.15.0"
+val thriftVersion = "0.24.0"
 val scroogeVersion = "22.1.0"
 
 val commonSettings = Seq(
