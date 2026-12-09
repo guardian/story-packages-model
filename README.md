@@ -1,37 +1,13 @@
-# story-packages-model
+# `story-packages-model` (now moved into [`content-api-models`](https://github.com/guardian/content-api-models))
 
-This repository contains the Thrift schema required for displaying story packages.
+_the Thrift schema required for displaying story packages_
 
-## Downloading
+Last version published in this repo: [![story-packages-model Scala version support](https://index.scala-lang.org/guardian/story-packages-model/story-packages-model/latest.svg)](https://index.scala-lang.org/guardian/story-packages-model/story-packages-model)
 
-To download you should be able to simply add a dependency similar to the following (with your desired version):
+As of [December 2026](https://github.com/guardian/content-api-models/pull/346),
+this project's Thrift definitions now live inside the
+[`content-api-models`](https://github.com/guardian/content-api-models) project.
+It is no longer published as a separate artifact.
 
-`"com.gu" %% "story-packages-model" % "x.y.z"`
-
-## How to release
-
-Ensure you have the following installed on your machine:
- - `tsc` (`brew install typescript`)
- - `npm` (not sure! there are so many ways to install it)
- 
-Ensure you have an NPM account, part of the [@guardian](https://www.npmjs.com/org/guardian) org with a [configured token](https://docs.npmjs.com/creating-and-viewing-authentication-tokens)
-
-You'll also need a sonatype account to publish the library to Maven.
-
-### New!
-Beta releases from a WIP branch can be deployed to Maven & npm. To do this, start sbt with
-`sbt -DRELEASE_TYPE=beta`
-When you follow the remaining instructions, you'll see a couple of new prompts and version number formats. We leave it
-up to the developer to keep track of the versions you've released this way, but you should always update the next
-version to reflect the beta status of the code (i.e. don't just let it revert to -SNAPSHOT which it will want to do by
-default). This is particularly important for npmRelease which you have to manually supply with a version number. Just
-use the same version identifier as you released to Maven.
-
-If you don't wish to make a beta release, just start sbt as normal (without the -DRELEASE_TYPE parameter) and continue
-with the steps that follow.
-
-```sbtshell
-release // will release the scala / thrift projects
-project typescriptClasses
-releaseNpm 1.0.0 // you have to specify the version again
-```
+If you have a direct dependency on this artifact, update to the latest version of
+`content-api-models`, and remove your dependency on this project.
